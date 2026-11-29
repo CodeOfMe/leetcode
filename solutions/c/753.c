@@ -23,7 +23,7 @@ char* crackSafe(int n, int k) {
     for (int i = 0; i < n - 1; i++) s[len++] = '0';
 
     char D[10];
-    for (int i = 0; i < k; i++) D[i] = '9876543210'[10 - k + i];
+    for (int i = 0; i < k; i++) D[i] = "9876543210"[10 - k + i];
 
     for (int iter = 0; iter < total; iter++) {
         char chosen = '0';
