@@ -1,0 +1,23 @@
+工人负责题号：684 685 686 687 705 706 707 708 709 710 712 713 714 715 717
+
+每个题号 5 语言（c cpp go java rust）情况：
+684: c pass, cpp pass, go pass, java pass, rust pass
+685: c pass, cpp pass, go pass, java pass, rust pass
+686: c pass, cpp pass, go pass, java pass, rust pass
+687: c pass, cpp pass, go pass, java pass, rust pass
+705: c skip, cpp skip, go skip, java skip, rust skip  (原因：solutions/python3/705.py 内容是一段 Cloudflare 502 报错 HTML，并非合法 Python 源码，无可移植的算法)
+706: c pass, cpp pass, go pass, java pass, rust pass
+707: c pass, cpp pass, go pass, java pass, rust pass
+708: c pass, cpp pass, go pass, java pass, rust pass
+709: c pass, cpp pass, go pass, java pass, rust pass
+710: c pass, cpp pass, go pass, java pass, rust pass
+712: c pass, cpp pass, go pass, java pass, rust pass
+713: c pass, cpp pass, go pass, java pass, rust pass
+714: c pass, cpp pass, go pass, java pass, rust pass
+715: c pass, cpp pass, go pass, java pass, rust pass
+717: c pass, cpp pass, go pass, java pass, rust pass
+
+汇总：处理 15 个题号，其中 705 因源文件损坏跳过 5 语言，其余 14 题全部 5 语言编译通过，共 70 个文件 pass，5 个 skip（均为 705）。
+关于 717：源 Python 把整个列表弹空后走 else 分支恒返回 True，已忠实移植为恒返回 true。
+关于 713：累积乘积用 64 位（long/long long/i64）避免 Python 任意精度差异导致的溢出。
+check.sh 全量结果：[c] pass=650 fail=0, [cpp] pass=597 fail=0, [go] pass=573 fail=0, [java] pass=565 fail=0, [rust] pass=549 fail=1。本工人负责的 14 题（705 除外）在 5 语言下逐文件复核全部通过；rust 全量里那 1 个失败文件不属于本批题号，与本批无关。

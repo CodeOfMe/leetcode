@@ -1,0 +1,26 @@
+// 552. Student Attendance Record II
+package sol
+
+// 长度为 n 的出勤记录中，含不超过 1 个 'A' 且不含连续 3 个 'L' 的方案数
+// dp[0..2]: 无 A 且结尾连续 L 数为 0/1/2；dp[3..5]: 已有 1 个 A 且结尾连续 L 数为 0/1/2
+func checkRecord(n int) int {
+	const mod = 1000000007
+	dp := [6]int64{1, 0, 0, 1, 1, 0}
+	for i := 1; i < n; i++ {
+		sAll := (dp[0] + dp[1] + dp[2] + dp[3] + dp[4] + dp[5]) % mod
+		s3 := (dp[3] + dp[4] + dp[5]) % mod
+		var ndp [6]int64
+		ndp[0] = sAll // sum(dp) % mod
+		ndp[1] = dp[0]
+		ndp[2] = dp[1]
+		ndp[3] = s3 // sum(dp[3:]) % mod
+		ndp[4] = dp[3]
+		ndp[5] = dp[4]
+		dp = ndp
+	}
+	var total int64
+	for k := 0; k < 6; k++ {
+		total = (total + dp[k]) % mod
+	}
+	return int(total)
+}

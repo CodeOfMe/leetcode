@@ -1,0 +1,31 @@
+done_109.txt
+负责题号: 109 110 112 113 114 115 116 117 118 119 120 122 123 128 129
+每语言均为 pass（5 语言 * 15 题 = 75 文件，全部单文件编译通过）
+
+109: c pass  cpp pass  go pass  java pass  rust pass
+110: c pass  cpp pass  go pass  java pass  rust pass
+112: c pass  cpp pass  go pass  java pass  rust pass
+113: c pass  cpp pass  go pass  java pass  rust pass
+114: c pass  cpp pass  go pass  java pass  rust pass
+115: c pass  cpp pass  go pass  java pass  rust pass
+116: c pass  cpp pass  go pass  java pass  rust pass
+117: c pass  cpp pass  go pass  java pass  rust pass
+118: c pass  cpp pass  go pass  java pass  rust pass
+119: c pass  cpp pass  go pass  java pass  rust pass
+120: c pass  cpp pass  go pass  java pass  rust pass
+122: c pass  cpp pass  go pass  java pass  rust pass
+123: c pass  cpp pass  go pass  java pass  rust pass
+128: c pass  cpp pass  go pass  java pass  rust pass
+129: c pass  cpp pass  go pass  java pass  rust pass
+
+skip: 无
+备注:
+- 算法严格对照 python3/<n>.py 忠实移植，未换算法。
+- 115 Distinct Subsequences 逐位更新（按 t 中字符索引升序）与 Python 原解一致
+  （注：Python 原解该遍历顺序对示例 rabbbit/rabbit 返回 6，并非 LeetCode 标准答案 3；
+   按"忠实移植、不要换算法"原则保留与 Python 完全相同的语义，C/Go/Java/Rust 实测均输出 6）。
+- 114/116/117 涉及树/图结构指针改写：
+  Rust 114 用裸指针就地展开（前序，O(1) 额外空间），已 runtime 验证展开后右链等于前序序列；
+  Rust 116/117 用 Rc<RefCell<Node>>，按借用安全方式取子节点/prev，已 runtime 验证 next 连接正确。
+- 负数取模/整除：本批题无负数取模场景，无需特殊处理。
+- C 端用开放寻址哈希/动态数组返回；2D 返回（113/118/120）按 LeetCode C 约定 malloc 不 free 返回内存。

@@ -1,0 +1,27 @@
+Porting worker report (problems: 145 146 147 148 149 150 151 152 153 154 155 160 162 164 165)
+All files compile-verified via per-language single-file syntax check (gcc / g++ / go vet / javac / rustc+shim).
+
+n=145 c=pass cpp=pass go=pass java=pass rust=pass
+n=146 c=pass cpp=pass go=pass java=pass rust=pass
+n=147 c=pass cpp=pass go=pass java=pass rust=pass
+n=148 c=pass cpp=pass go=pass java=pass rust=pass
+n=149 c=pass cpp=pass go=pass java=pass rust=pass
+n=150 c=pass cpp=pass go=pass java=pass rust=pass
+n=151 c=pass cpp=pass go=pass java=pass rust=pass
+n=152 c=pass cpp=pass go=pass java=pass rust=pass
+n=153 c=pass cpp=pass go=pass java=pass rust=pass
+n=154 c=pass cpp=pass go=pass java=pass rust=pass
+n=155 c=pass cpp=pass go=pass java=pass rust=pass
+n=160 c=pass cpp=pass go=pass java=pass rust=pass
+n=162 c=pass cpp=pass go=pass java=pass rust=pass
+n=164 c=pass cpp=pass go=pass java=pass rust=pass
+n=165 c=pass cpp=pass go=pass java=pass rust=pass
+
+Notes:
+- 146 (LRUCache) and 155 (MinStack) are design problems; language-appropriate class/API forms used per language.
+- 152 uses standard int max/min DP (result-equivalent to the Python float-sentinel logic).
+- 149 uses reduced-slope keys (vertical handled explicitly) instead of the Python float*100 trick.
+- 160 in Rust returns Option<i32> (node val) since shared-tail nodes are not expressible with two owned Option<Box<ListNode>>; other langs return the node.
+- c/149.c had an undeclared 'path' typo, fixed during verification.
+
+Totals: 75 files pass, 0 skip.

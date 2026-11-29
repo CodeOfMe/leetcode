@@ -12,17 +12,17 @@ static void heapPush(long long* h, int* sz, long long v) {
     h[i] = v;
 }
 static long long heapPop(long long* h, int* sz) {
-    long long top = h[0], last = h[--(*sz)];
+    long long top = h[0];
+    h[0] = h[--(*sz)];   // 先把末尾元素放到根上，再向下调整
+    if (*sz == 0) return top;
     int i = 0;
-    if (*sz) {
-        while (1) {
-            int l = 2 * i + 1, r = l + 1, sm = i;
-            if (l < *sz && h[l] < h[sm]) sm = l;
-            if (r < *sz && h[r] < h[sm]) sm = r;
-            if (sm == i) break;
-            h[i] = h[sm]; i = sm;
-        }
-        h[i] = last;
+    while (1) {
+        int l = 2 * i + 1, r = l + 1, sm = i;
+        if (l < *sz && h[l] < h[sm]) sm = l;
+        if (r < *sz && h[r] < h[sm]) sm = r;
+        if (sm == i) break;
+        long long t = h[i]; h[i] = h[sm]; h[sm] = t;   // 交换，保证与已放到根上的元素比较
+        i = sm;
     }
     return top;
 }

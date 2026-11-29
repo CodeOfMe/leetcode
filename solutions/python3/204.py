@@ -18,6 +18,7 @@ class Solution:
 
         # 初始化一个布尔数组，用于标记每个索引的值是否为质数
         is_prime = [True] * n
+        is_prime[0] = is_prime[1] = False  # 0 和 1 不是质数，必须显式排除
         p = 2
         
         while p * p < n:
