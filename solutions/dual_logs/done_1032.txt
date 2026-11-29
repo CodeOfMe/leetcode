@@ -1,0 +1,11 @@
+处理题号批次：1032 1033 1034
+每语言均 pass：逐文件编译通过（gcc/g++/javac/go vet/rustc shim），并做运行时验证：
+用 python3 原题解生成参考输出，与各语言实现逐行比对（1032 共 125 组、1033 共 215 组、1034 共 128 组，
+含题目样例与随机用例），15 份实现全部一致；C/C++ 另过 ASan+UBSan 无报错。
+注：本批次仓库内文件已由并行端点提交（0d643f7 / 7ee28ea），本次校验是对当前仓库内容做的。
+
+1032 c=pass cpp=pass go=pass java=pass rust=pass
+1033 c=pass cpp=pass go=pass java=pass rust=pass
+1034 c=pass cpp=pass go=pass java=pass rust=pass
+
+处理题数 n=3 文件数 pass=15 skip=0
