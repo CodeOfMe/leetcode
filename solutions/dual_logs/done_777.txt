@@ -1,0 +1,23 @@
+题号范围: 777 778 779 780 796 797 798 799 802 803 804 805 806 807 808
+语言: c cpp go java rust
+结果: 全部 5 语言 pass，共 75 个文件，无 skip。
+
+逐题（每题 c/cpp/go/java/rust）：
+777: pass pass pass pass pass
+778: pass pass pass pass pass
+779: pass pass pass pass pass
+780: pass pass pass pass pass
+796: pass pass pass pass pass
+797: pass pass pass pass pass
+798: pass pass pass pass pass
+799: pass pass pass pass pass
+802: pass pass pass pass pass
+803: pass pass pass pass pass
+804: pass pass pass pass pass
+805: pass pass pass pass pass
+806: pass pass pass pass pass
+807: pass pass pass pass pass
+808: pass pass pass pass pass
+
+验证：在 solutions 目录 for l in c cpp go java rust; do ./check.sh $l; done
+本批 75 文件全部编译通过（check.sh rust 全仓 pass=586 fail=1，失败非本批；其余 4 语言全仓 fail=0）。

@@ -1,7 +1,6 @@
 // 564. Find the Closest Palindrome
 package sol
 
-import "math"
 import "strconv"
 import "strings"
 
@@ -66,6 +65,5 @@ func nearestPalindromic(S string) string {
 			ansDelta = delta
 		}
 	}
-	_ = math.MaxInt64
 	return ans
 }

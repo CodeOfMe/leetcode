@@ -22,7 +22,7 @@ impl Solution {
         Self::traverse(&root, &mut dic);
         let mx = *dic.values().max().unwrap();
         dic.iter()
-            .filter(|(_, v)| *v == mx)
+            .filter(|(_, v)| **v == mx)
             .map(|(k, _)| *k)
             .collect()
     }
