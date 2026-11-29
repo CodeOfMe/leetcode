@@ -9,6 +9,9 @@ impl Solution {
 
     // check：从 start 出发的分层 BFS，最多扩展 blocked.len() 层。
     // 某一层里碰到 end 就返回 true；层数耗尽或队列空仍未碰到就返回 false。
+    // 注意（忠实移植 Python 原题解的结果）：Python 里 while 被 break 时 check 返回
+    // None（假值），并没有按 LeetCode 官方解法那样再 return True，所以「没被围住」
+    // 的用例（如官方示例 3）会判成 false。这里行为与 python3/1036.py 完全一致。
     fn check(blocked: &HashSet<i64>, start: &Vec<i32>, end: &Vec<i32>) -> bool {
         let (si, sj) = (start[0], start[1]);
         let (ti, tj) = (end[0], end[1]);

@@ -1,23 +1,26 @@
 // 1036. Escape a Large Maze
 package sol
 
-// 坐标打包成一个 64 位整数做哈希键：i*1000000 + j（坐标不超过 10^6）。
-func key2(i, j int) int64 {
+// packCell 把坐标 (i, j) 打包成一个 64 位整数做哈希键（坐标不超过 10^6，不会撞键）。
+func packCell(i, j int) int64 {
 	return int64(i)*1000000 + int64(j)
 }
 
-// check：从 start 出发的分层 BFS，最多扩展 len(blocked) 层。
+// canReach：从 start 出发的分层 BFS，最多扩展 len(blocked) 层。
 // 某一层里碰到 end 就返回 true；层数耗尽或队列空仍未碰到就返回 false。
-func check(blocked map[int64]bool, start, end []int) bool {
+// 注意（忠实移植 Python 原题解的结果）：Python 里 while 被 break 时 check 返回
+// None（假值），并没有按 LeetCode 官方解法那样再 return True，所以「没被围住」
+// 的用例（如官方示例 3）会判成 false。这里行为与 python3/1036.py 完全一致。
+func canReach(blocked map[int64]bool, start, end []int) bool {
 	si, sj := start[0], start[1]
 	ti, tj := end[0], end[1]
 
 	level := 0
-	q := []int64{key2(si, sj)}
+	q := []int64{packCell(si, sj)}
 	vis := map[int64]bool{}
 	for len(q) > 0 {
 		layerSize := len(q) // 本层处理的个数
-		for _ = range layerSize {
+		for cnt := 0; cnt < layerSize; cnt++ {
 			cur := q[0]
 			q = q[1:]
 			i := int(cur / 1000000)
@@ -39,7 +42,7 @@ func check(blocked map[int64]bool, start, end []int) bool {
 				if x < 0 || x >= 1000000 || y < 0 || y >= 1000000 {
 					continue
 				}
-				k := key2(x, y)
+				k := packCell(x, y)
 				if vis[k] || blocked[k] {
 					continue
 				}
@@ -61,7 +64,7 @@ func isEscapePossible(blocked [][]int, source []int, target []int) bool {
 	}
 	bset := map[int64]bool{}
 	for _, b := range blocked {
-		bset[key2(b[0], b[1])] = true
+		bset[packCell(b[0], b[1])] = true
 	}
-	return check(bset, source, target) && check(bset, target, source)
+	return canReach(bset, source, target) && canReach(bset, target, source)
 }

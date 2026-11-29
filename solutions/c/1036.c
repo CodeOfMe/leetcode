@@ -58,6 +58,12 @@ static void us_add(U64Set* h, unsigned long long k) {
 // check：从 (si,sj) 出发的分层 BFS，最多扩展 nblk 层（nblk = 去重后的 blocked 数量）。
 // 只要某一层里碰到 end 就返回 true；层数耗尽或队列空了没碰到就返回 false。
 // 直觉：blocked 至多围出这么大盘，能跑满 nblk 层就说明没被困住。
+//
+// 注意（忠实移植 Python 原题解的结果）：Python 的 check 用 while...else 写法，
+// 层数跑满 while 被 break 时函数返回 None（假值），并没有按 LeetCode 官方解法那样
+// 再 return True。所以「没被围住」的那一类用例（例如官方示例 3）会判成 false。
+// 这里逐句照搬，行为与 python3/1036.py 完全一致；若要拿到 LeetCode 的 AC 语义，
+// 需要把下面 break 之后的路径改成返回 true。
 static bool check(const U64Set* blocked, int nblk, int si, int sj, int ti, int tj) {
     int cap = 1024;
     unsigned long long* q =
