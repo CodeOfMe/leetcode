@@ -1,0 +1,19 @@
+948: c pass, cpp pass, go pass, java pass, rust pass
+949: c pass, cpp pass, go pass, java pass, rust pass
+950: c pass, cpp pass, go pass, java pass, rust pass
+951: c pass, cpp pass, go pass, java pass, rust pass
+952: c pass, cpp pass, go pass, java pass, rust pass
+953: c pass, cpp pass, go pass, java pass, rust pass
+954: c pass, cpp pass, go pass, java pass, rust pass
+955: c pass, cpp pass, go pass, java pass, rust pass
+956: c pass, cpp pass, go pass, java pass, rust pass
+957: c pass, cpp pass, go pass, java pass, rust pass
+958: c pass, cpp pass, go pass, java pass, rust pass
+959: c pass, cpp pass, go pass, java pass, rust pass
+960: c pass, cpp pass, go pass, java pass, rust pass
+961: c pass, cpp pass, go pass, java pass, rust pass
+962: c pass, cpp pass, go pass, java pass, rust pass
+
+合计: 15 题 × 5 语言 = 75 文件，全部 pass，无 skip。
+全部通过单文件编译检查（gcc/g++/go vet/javac/rustc shim）。
+C/Go/Rust 已对照 python3 参考解做行为验证，输出全部一致（含边界：空输入、负数取模、负数取整除、循环节、翻转等价树、完全二叉树、斜杠区域等）。
