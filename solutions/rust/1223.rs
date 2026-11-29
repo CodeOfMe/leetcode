@@ -4,7 +4,7 @@ impl Solution {
     // 返回 n 次投掷后所有合法序列数量，对 10^9 + 7 取模。
     // Python 用大整数最后取模，这里对每步取模，模运算下结果一致。
     pub fn die_simulator(n: i32, rollmax: Vec<i32>) -> i32 {
-        let mod: i64 = 1_000_000_007;
+        let m: i64 = 1_000_000_007;
         let n = n as usize;
         let kmax = *rollmax.iter().max().unwrap() as usize; // 骰子最大点数
 
@@ -24,14 +24,14 @@ impl Solution {
                 for t in 0..6 {
                     if t == j { continue; }
                     for k in 0..(rollmax[t] as usize) {
-                        s = (s + dp[i - 1][t][k]) % mod;
+                        s = (s + dp[i - 1][t][k]) % m;
                     }
                 }
-                dp[i][j][0] = (dp[i][j][0] + s) % mod;
+                dp[i][j][0] = (dp[i][j][0] + s) % m;
 
                 // 上一次投掷为相同面：连续次数 +1
                 for k in 1..(rollmax[j] as usize) {
-                    dp[i][j][k] = dp[i - 1][j][k - 1] % mod;
+                    dp[i][j][k] = dp[i - 1][j][k - 1] % m;
                 }
             }
         }
@@ -40,7 +40,7 @@ impl Solution {
         let mut res: i64 = 0;
         for j in 0..6 {
             for k in 0..kmax {
-                res = (res + dp[n - 1][j][k]) % mod;
+                res = (res + dp[n - 1][j][k]) % m;
             }
         }
         res as i32

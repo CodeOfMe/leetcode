@@ -1,0 +1,21 @@
+处理题号批次：1218 1219 1220 1221 1222 1223 1224 1227 1232 1233 1234 1235 1237 1238 1239
+每语言均 pass。
+
+1218 c=pass cpp=pass go=pass java=pass rust=pass
+1219 c=pass cpp=pass go=pass java=pass rust=pass
+1220 c=pass cpp=pass go=pass java=pass rust=pass
+1221 c=pass cpp=pass go=pass java=pass rust=pass
+1222 c=pass cpp=pass go=pass java=pass rust=pass
+1223 c=pass cpp=pass go=pass java=pass rust=pass
+1224 c=pass cpp=pass go=pass java=pass rust=pass
+1227 c=pass cpp=pass go=pass java=pass rust=pass
+1232 c=pass cpp=pass go=pass java=pass rust=pass
+1233 c=pass cpp=pass go=pass java=pass rust=pass
+1234 c=pass cpp=pass go=pass java=pass rust=pass
+1235 c=pass cpp=pass go=pass java=pass rust=pass
+1237 c=pass cpp=pass go=pass java=pass rust=pass
+1238 c=pass cpp=pass go=pass java=pass rust=pass
+1239 c=pass cpp=pass go=pass java=pass rust=pass
+
+处理题数 n=15 文件数 pass=75 skip=0
+（其中 1234/1235/1237/1238 已存在且完整可编译，直接跳过改写并计入验证；其余按 python3 忠实移植。）
