@@ -1,0 +1,15 @@
+1008: c pass, cpp pass, go pass, java pass, rust pass
+1009: c pass, cpp pass, go pass, java pass, rust pass
+1010: c pass, cpp pass, go pass, java pass, rust pass
+1011: c pass, cpp pass, go pass, java pass, rust pass
+1012: c pass, cpp pass, go pass, java pass, rust pass
+1013: c pass, cpp pass, go pass, java pass, rust pass
+1014: c pass, cpp pass, go pass, java pass, rust pass
+1015: c pass, cpp pass, go pass, java pass, rust pass
+1016: c pass, cpp pass, go pass, java pass, rust pass
+1017: c pass, cpp pass, go pass, java pass, rust pass
+1018: c pass, cpp pass, go pass, java pass, rust pass
+1019: c pass, cpp pass, go pass, java pass, rust pass
+1020: c pass, cpp pass, go pass, java pass, rust pass
+1021: c pass, cpp pass, go pass, java pass, rust pass
+1022: c pass, cpp pass, go pass, java pass, rust pass

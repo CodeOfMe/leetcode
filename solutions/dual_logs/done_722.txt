@@ -1,0 +1,22 @@
+Problems: 722 724 725 726 728 729 730 731 732 733 735 736 738 739 740
+Languages: c cpp go java rust
+Format: <n> c=<p/s> cpp=<p/s> go=<p/s> java=<p/s> rust=<p/s>  (p=pass, s=skip)
+
+722 c=p cpp=p go=p java=p rust=p
+724 c=p cpp=p go=p java=p rust=p
+725 c=p cpp=p go=p java=p rust=p
+726 c=p cpp=p go=p java=p rust=p
+728 c=p cpp=p go=p java=p rust=p
+729 c=p cpp=p go=p java=p rust=p
+730 c=p cpp=p go=p java=p rust=p
+731 c=p cpp=p go=p java=p rust=p
+732 c=p cpp=p go=p java=p rust=p
+733 c=p cpp=p go=p java=p rust=p
+735 c=p cpp=p go=p java=p rust=p
+736 c=p cpp=p go=p java=p rust=p
+738 c=p cpp=p go=p java=p rust=p
+739 c=p cpp=p go=p java=p rust=p
+740 c=p cpp=p go=p java=p rust=p
+
+Total: 15 problems x 5 languages = 75 files, all pass. Skips: 0.
+Per-language detail logs: done_c.txt done_cpp.txt done_go.txt done_java.txt done_rust.txt

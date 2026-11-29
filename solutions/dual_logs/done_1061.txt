@@ -1,0 +1,29 @@
+工人负责题号：1061 1071 1072 1074 1078 1079 1080 1081 1089 1090 1091 1092 1093 1094 1095
+
+每个题号 5 语言（c cpp go java rust）情况：
+1061: c pass, cpp pass, go pass, java pass, rust pass
+1071: c pass, cpp pass, go pass, java pass, rust pass
+1072: c pass, cpp pass, go pass, java pass, rust pass
+1074: c pass, cpp pass, go pass, java pass, rust pass
+1078: c pass, cpp pass, go pass, java pass, rust pass
+1079: c pass, cpp pass, go pass, java pass, rust pass
+1080: c pass, cpp pass, go pass, java pass, rust pass
+1081: c pass, cpp pass, go pass, java pass, rust pass
+1089: c pass, cpp pass, go pass, java pass, rust pass
+1090: c pass, cpp pass, go pass, java pass, rust pass
+1091: c pass, cpp pass, go pass, java pass, rust pass
+1092: c pass, cpp pass, go pass, java pass, rust pass
+1093: c pass, cpp pass, go pass, java pass, rust pass
+1094: c pass, cpp pass, go pass, java pass, rust pass
+1095: c pass, cpp pass, go pass, java pass, rust pass
+
+汇总：处理 15 个题号，全部 5 语言编译通过，共 75 个文件 pass，0 skip。
+逐文件编译验证（与 check.sh 同样的单文件编译方式）：c/cpp/go/java/rust 各 15 个全部通过，fail=0。
+
+移植说明：
+- 1071 忠实移植了原 Python 的递归逻辑（含其前缀判断方向）。
+- 1079 用带频次计数的回溯统计非空多重集排列数，与 Python 的 set(permutations) 去重计数等价。
+- 1092 用长度 DP + 回溯重建 LCS，并列取舍与 Python 一致（等长优先取 dp[i-1][j]）。
+- 1093 中位数用 bisect_right 语义，与 Python bisect.bisect 对齐；众数取首个最大（严格大于才更新）。
+- 1094 把最小堆事件改为按 (time, change) 升序排序，等价于堆弹出顺序。
+- 1095 MountainArray 为 LeetCode 私有类型，各语言给出最小自洽定义以便单文件编译。

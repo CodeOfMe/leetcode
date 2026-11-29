@@ -1,0 +1,23 @@
+Porting report. Problems: 1096 1103 1104 1105 1106 1108 1109 1110 1111 1114 1115 1116 1117 1122 1123
+
+Each line: <n> <c> <cpp> <go> <java> <rust>
+1096 pass pass pass pass pass
+1103 pass pass pass pass pass
+1104 pass pass pass pass pass
+1105 pass pass pass pass pass
+1106 pass pass pass pass pass
+1108 pass pass pass pass pass
+1109 pass pass pass pass pass
+1110 pass pass pass pass pass
+1111 pass pass pass pass pass
+1114 pass pass pass pass pass
+1115 pass pass pass pass pass
+1116 pass pass pass pass pass
+1117 pass pass pass pass pass
+1122 pass pass pass pass pass
+1123 pass pass pass pass pass
+
+Total: 75 files written, 75 pass, 0 skip.
+Concurrency problems (1114 Foo, 1115 FooBar, 1116 ZeroEvenOdd, 1117 H2O) implemented per-language
+with mutex+condvar / semaphore / channels as appropriate. All 75 files compile clean.
+Spot runtime checks (1104, 1109) match expected output.

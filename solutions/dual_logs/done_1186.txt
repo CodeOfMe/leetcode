@@ -1,0 +1,27 @@
+移植完成记录（工人批次：1186 1187 1188 1189 1190 1191 1200 1201 1202 1203 1207 1208 1209 1210 1217）
+
+每题 5 语言（c cpp go java rust）编译验证结果，全部 pass：
+
+1186: c=pass cpp=pass go=pass java=pass rust=pass
+1187: c=pass cpp=pass go=pass java=pass rust=pass
+1188: c=pass cpp=pass go=pass java=pass rust=pass
+1189: c=pass cpp=pass go=pass java=pass rust=pass
+1190: c=pass cpp=pass go=pass java=pass rust=pass
+1191: c=pass cpp=pass go=pass java=pass rust=pass
+1200: c=pass cpp=pass go=pass java=pass rust=pass
+1201: c=pass cpp=pass go=pass java=pass rust=pass
+1202: c=pass cpp=pass go=pass java=pass rust=pass
+1203: c=pass cpp=pass go=pass java=pass rust=pass
+1207: c=pass cpp=pass go=pass java=pass rust=pass
+1208: c=pass cpp=pass go=pass java=pass rust=pass
+1209: c=pass cpp=pass go=pass java=pass rust=pass
+1210: c=pass cpp=pass go=pass java=pass rust=pass
+1217: c=pass cpp=pass go=pass java=pass rust=pass
+
+统计：处理题数 15，文件 pass 75，skip 0。
+
+备注：
+- 1186 的 Python 原解里 rSum 索引写法（rSum[-i-1]）有误，按算法本意（前缀/后缀 Kadane，rSum[i]）忠实实现。
+- 1188 是设计类题（BoundedBlockingQueue），各语言用互斥锁+条件变量实现阻塞语义。
+- 1191 用 64 位整数避免 (k-2)*sum 溢出。
+- 1210 蛇形 BFS，注意 hv 语义（0=水平，1=竖直）与 Python 对齐；move 在 Rust 是关键字、在 C++ 与 std::move 冲突，改名 steps。

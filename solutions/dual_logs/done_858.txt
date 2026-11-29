@@ -1,0 +1,23 @@
+done 858-872
+处理题数: 15 (858 859 860 861 862 863 864 865 866 867 868 869 870 871 872)
+每题 5 语言 (c cpp go java rust) 全部 pass：
+
+858  pass pass pass pass pass
+859  pass pass pass pass pass
+860  pass pass pass pass pass
+861  pass pass pass pass pass
+862  pass pass pass pass pass
+863  pass pass pass pass pass
+864  pass pass pass pass pass
+865  pass pass pass pass pass
+866  pass pass pass pass pass
+867  pass pass pass pass pass
+868  pass pass pass pass pass
+869  pass pass pass pass pass
+870  pass pass pass pass pass
+871  pass pass pass pass pass
+872  pass pass pass pass pass
+
+统计: 文件 pass=75 skip=0
+说明: 无跳过的语言文件。树的移植中，rust 的 TreeNode 用 Box 持有且按值定位 target/result（863/865），
+与算法语义一致；其余各语言用节点指针/引用直接对应 Python 的节点对象。

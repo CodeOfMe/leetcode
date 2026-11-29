@@ -1,0 +1,17 @@
+C ports (722 724 725 726 728 729 730 731 732 733 735 736 738 739 740)
+All PASS (gcc -fsyntax-only). check.sh c: my 15 files pass; c/753.c failure is outside this lane.
+722 pass
+724 pass
+725 pass
+726 pass
+728 pass
+729 pass
+730 pass
+731 pass
+732 pass
+733 pass
+735 pass
+736 pass
+738 pass
+739 pass
+740 pass

@@ -1,0 +1,24 @@
+done_918.txt
+============
+Worker range: 918 919 920 921 922 923 924 925 926 927 928 929 930 931 932
+Each problem ported to 5 languages (c, cpp, go, java, rust) from solutions/python3/<n>.py
+
+918: c=pass cpp=pass go=pass java=pass rust=pass
+919: c=pass cpp=pass go=pass java=pass rust=pass
+920: c=pass cpp=pass go=pass java=pass rust=pass
+921: c=pass cpp=pass go=pass java=pass rust=pass
+922: c=pass cpp=pass go=pass java=pass rust=pass
+923: c=pass cpp=pass go=pass java=pass rust=pass
+924: c=pass cpp=pass go=pass java=pass rust=pass
+925: c=pass cpp=pass go=pass java=pass rust=pass
+926: c=pass cpp=pass go=pass java=pass rust=pass
+927: c=pass cpp=pass go=pass java=pass rust=pass
+928: c=pass cpp=pass go=pass java=pass rust=pass
+929: c=pass cpp=pass go=pass java=pass rust=pass
+930: c=pass cpp=pass go=pass java=pass rust=pass
+931: c=pass cpp=pass go=pass java=pass rust=pass
+932: c=pass cpp=pass go=pass java=pass rust=pass
+
+Summary: 15 problems x 5 languages = 75 files, all pass compile check.
+Note: 919 (CBTInserter, design+tree) implemented in rust via flat level-order index
+table with Box tree rebuild on get_root (shim TreeNode is Box-based, not Rc).

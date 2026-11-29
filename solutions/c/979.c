@@ -1,12 +1,12 @@
 // 979. Distribute Coins in Binary Tree
 #include "common.h"
 
-// dfs 返回当前子树的硬币盈余（或亏缺），沿途累加 |左| + |右| 即为移动次数
+// DFS 返回当前子树需要向外送出（或需要补足）的硬币数
 static int dfs(struct TreeNode* node, int* ans) {
     if (!node) return 0;
     int L = dfs(node->left, ans);
     int R = dfs(node->right, ans);
-    *ans += abs(L) + abs(R);
+    *ans += (L < 0 ? -L : L) + (R < 0 ? -R : R);
     return node->val + L + R - 1;
 }
 

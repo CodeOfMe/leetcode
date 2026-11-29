@@ -1,0 +1,21 @@
+工人负责题号：688 689 690 691 692 693 695 696 697 698 699 700 701 703 704
+
+每个题号 5 语言（c cpp go java rust）情况：
+688: c pass, cpp pass, go pass, java pass, rust pass
+689: c pass, cpp pass, go pass, java pass, rust pass
+690: c pass, cpp pass, go pass, java pass, rust pass
+691: c pass, cpp pass, go pass, java pass, rust pass
+692: c pass, cpp pass, go pass, java pass, rust pass
+693: c pass, cpp pass, go pass, java pass, rust pass
+695: c pass, cpp pass, go pass, java pass, rust pass
+696: c pass, cpp pass, go pass, java pass, rust pass
+697: c pass, cpp pass, go pass, java pass, rust pass
+698: c pass, cpp pass, go pass, java pass, rust pass
+699: c pass, cpp pass, go pass, java pass, rust pass
+700: c pass, cpp pass, go pass, java pass, rust pass
+701: c pass, cpp pass, go pass, java pass, rust pass
+703: c pass, cpp pass, go pass, java pass, rust pass
+704: c pass, cpp pass, go pass, java pass, rust pass
+
+汇总：处理 15 个题号，全部 5 语言编译通过，共 75 个文件 pass，0 skip。
+check.sh 全量结果：[c] fail=0, [cpp] fail=0, [go] fail=0, [java] fail=0, [rust] fail=0

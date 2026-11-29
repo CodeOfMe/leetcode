@@ -1,0 +1,22 @@
+Porting worker log: problems 781-795
+Languages: c cpp go java rust
+All 15 problems x 5 languages = 75 files written and compile-verified via check.sh.
+
+781: c=pass cpp=pass go=pass java=pass rust=pass
+782: c=pass cpp=pass go=pass java=pass rust=pass
+783: c=pass cpp=pass go=pass java=pass rust=pass
+784: c=pass cpp=pass go=pass java=pass rust=pass
+785: c=pass cpp=pass go=pass java=pass rust=pass
+786: c=pass cpp=pass go=pass java=pass rust=pass
+787: c=pass cpp=pass go=pass java=pass rust=pass
+788: c=pass cpp=pass go=pass java=pass rust=pass
+789: c=pass cpp=pass go=pass java=pass rust=pass
+790: c=pass cpp=pass go=pass java=pass rust=pass
+791: c=pass cpp=pass go=pass java=pass rust=pass
+792: c=pass cpp=pass go=pass java=pass rust=pass
+793: c=pass cpp=pass go=pass java=pass rust=pass
+794: c=pass cpp=pass go=pass java=pass rust=pass
+795: c=pass cpp=pass go=pass java=pass rust=pass
+
+Summary: 15 problems, 75 files pass, 0 skipped.
+Note: check.sh reported rust/752.rs failing, but that file is outside this worker's range (781-795) and is unrelated to these results.
