@@ -9,7 +9,8 @@ int maxTurbulenceSize(int* A, int ASize) {
     for (int i = 1; i < ASize; i++) arr[i - 1] = (A[i - 1] < A[i]) ? 1 : 0;
 
     // 长度不足 2 时结果是 ASize，否则初始为 2（与 Python 的 1 + (len>1) 对齐）
-    int cur = mx = 1 + (ASize > 1);
+    int cur = 1 + (ASize > 1);
+    int mx = cur;
     for (int i = 1; i < ASize - 1; i++) {
         // 相邻元素不等且趋势发生翻转，湍流长度 +1
         if (A[i] != A[i + 1] && arr[i] != arr[i - 1]) {

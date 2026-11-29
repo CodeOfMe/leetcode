@@ -10,7 +10,8 @@ public:
         for (int i = 1; i < n; i++) arr.push_back(A[i - 1] < A[i]);
 
         // 长度不足 2 时结果是 n，否则初始为 2（与 Python 的 1 + (len>1) 对齐）
-        int cur = mx = 1 + (n > 1);
+        int cur = 1 + (n > 1);
+        int mx = cur;
         for (int i = 1; i < n - 1; i++) {
             // 相邻元素不等且趋势发生翻转，湍流长度 +1
             if (A[i] != A[i + 1] && arr[i] != arr[i - 1]) {

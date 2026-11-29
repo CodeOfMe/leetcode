@@ -27,7 +27,13 @@ case "$lang" in
     done;;
   rust)
     for f in rust/*.rs; do [ -e "$f" ] || continue
-      cat rust/common/shim.rs "$f" > /tmp/leetcheck/shimmed.rs
+      # 状态类题会自己定义 struct Solution，避免与 shim 重复定义
+      if grep -q 'struct Solution' "$f"; then
+        grep -v 'pub struct Solution;' rust/common/shim.rs > /tmp/leetcheck/shim.rs
+      else
+        cat rust/common/shim.rs > /tmp/leetcheck/shim.rs
+      fi
+      cat /tmp/leetcheck/shim.rs "$f" > /tmp/leetcheck/shimmed.rs
       if rustc --edition 2021 --crate-type lib /tmp/leetcheck/shimmed.rs -o /tmp/leetcheck/out.rlib 2>/tmp/leetcheck/err; then pass=$((pass+1))
       else fail=$((fail+1)); failed+=("$f"); [ -n "${VERBOSE:-}" ] && cat /tmp/leetcheck/err; fi
     done;;

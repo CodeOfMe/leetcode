@@ -13,9 +13,9 @@ func ladderLength(beginWord string, endWord string, wordList []string) int {
     }
 
     layer := map[string]bool{beginWord: true}
-    len := 1
+    dist := 1
     for len(layer) > 0 {
-        len++
+        dist++
         newlayer := map[string]bool{}
         for w := range layer {
             b := []byte(w)
@@ -28,7 +28,7 @@ func ladderLength(beginWord string, endWord string, wordList []string) int {
                     b[i] = c
                     nw := string(b)
                     if nw == endWord {
-                        return len
+                        return dist
                     }
                     if words[nw] {
                         newlayer[nw] = true

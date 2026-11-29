@@ -1,6 +1,7 @@
 #ifndef LEET_COMMON_H
 #define LEET_COMMON_H
 #include <stdlib.h>
+#include <stdio.h>
 #include <string.h>
 #include <stdbool.h>
 #include <stdint.h>
