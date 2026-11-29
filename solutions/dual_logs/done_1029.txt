@@ -1,0 +1,26 @@
+1029: c pass, cpp pass, go pass, java pass, rust pass
+1030: c pass, cpp pass, go pass, java pass, rust pass
+1031: c pass, cpp pass, go pass, java pass, rust pass
+
+合计: 3 题 × 5 语言 = 15 文件，全部 pass，无 skip。
+全部通过单文件编译检查（gcc/g++/go vet/javac/rustc shim），checkone.sh 1029/1030/1031 均 fail=0。
+
+check.sh 全量结果：c pass=473 fail=0，cpp pass=432 fail=1（cpp/19.cpp，本 lane 之前就有），
+go pass=424 fail=0，java pass=421 fail=0，rust pass=410 fail=1（rust/20.rs，本 lane 之前就有）。
+两个 fail 都不是本批文件。
+
+行为验证：五语言各自编译成可执行文件，对照 python3 参考解跑同一批用例，输出逐行全等。
+  1029 185 例、1030 84 例、1031 243 例（含官方三例、n=1/2 边界、全同差值的并列排序、含负数的 1031）。
+三题的 1030 BFS 邻居顺序按 Python 的 上/下/右/左 逐一对齐，保证同层内的相对次序也一致。
+
+两处必须说明的偏差（都已在文件注释里写明）：
+1) 1031：仓库 solutions/python3/1031.py 是错的。原始 commit（de02576）里两段预处理用的是长度 M，
+   commit ceba1d9（2025-02-01）加注释时把两处 M 改成了 L，改完连官方三个样例都过不了
+   （现有 py 输出 15/30/14，正确答案 20/29/13；用暴力枚举独立核对过）。
+   五语言移植的是修正版（即原始 M 写法），并用暴力枚举 exhaustive 校验：
+   n<=8 全穷举 0 处不一致，随机 1500 例 0 处不一致。
+   python3/1031.py 本身不在本 lane 范围内，未改动，建议 coordinator 决定是否回修。
+2) 1029：仓库 python3 的贪心（按 |A-B| 升序后倒序分配）与主流题解思路不同但结果正确，
+   已对 2000 组随机用例做暴力枚举对比，全部一致（含差值并列的样例）。
+   注意 py 里 costs.sort 是稳定排序，C/Java 的 qsort/Arrays.sort 不稳定，
+   所以 C 和 Java 额外用原始下标做 tie-break 复现稳定次序；C++/Go/Rust 直接用 stable_sort/SliceStable/sort_by_key。

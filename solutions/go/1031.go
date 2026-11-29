@@ -1,0 +1,61 @@
+// 1031. Maximum Sum of Two Non-Overlapping Subarrays
+package sol
+
+// 固定长度为 L 的窗口做主循环，另一段（长度 M）用预处理的极值数组补齐：
+//   r[i] = 起点 >= i 的长度 M 窗口的最大和
+//   l[j] = 终点 <= j 的长度 M 窗口的最大和
+// 注意：预处理用的是 M（不是 L）。仓库里 python3/1031.py 被误改成 L，
+// 三个官方样例都过不了；这里移植的是正确版本（原始 commit 的写法）。
+func maxSumTwoNoOverlap(A []int, L int, M int) int {
+	n := len(A)
+	l := make([]int, n)
+	r := make([]int, n)
+
+	// r[i]：所有起点 >= i 的长度 M 窗口和的最大值
+	sm := 0
+	for i := 0; i < M-1; i++ {
+		sm += A[i]
+	}
+	for j := 0; j <= n-M; j++ {
+		sm += A[j+M-1]
+		for i := 0; i <= j; i++ {
+			if sm > r[i] {
+				r[i] = sm
+			}
+		}
+		sm -= A[j]
+	}
+
+	// l[j]：所有终点 <= j 的长度 M 窗口和的最大值
+	sm = 0
+	for i := n - 1; i > n-M; i-- {
+		sm += A[i]
+	}
+	for i := n - 1; i >= M-1; i-- {
+		sm += A[i-M+1]
+		for j := i + 1; j < n; j++ {
+			if sm > l[j] {
+				l[j] = sm
+			}
+		}
+		sm -= A[i]
+	}
+
+	// 主循环：枚举长度 L 的窗口，左边或右边拼一个长度 M 的窗口
+	sm = 0
+	for i := 0; i < L-1; i++ {
+		sm += A[i]
+	}
+	res := 0
+	for j := 0; j <= n-L; j++ {
+		sm += A[j+L-1]
+		if j >= M && sm+l[j-1] > res {
+			res = sm + l[j-1]
+		}
+		if j+L < n && sm+r[j+L] > res {
+			res = sm + r[j+L]
+		}
+		sm -= A[j]
+	}
+	return res
+}
