@@ -17,7 +17,7 @@ func check(blocked map[int64]bool, start, end []int) bool {
 	vis := map[int64]bool{}
 	for len(q) > 0 {
 		layerSize := len(q) // 本层处理的个数
-		for _ := range layerSize {
+		for _ = range layerSize {
 			cur := q[0]
 			q = q[1:]
 			i := int(cur / 1000000)
