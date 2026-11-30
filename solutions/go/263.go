@@ -1,24 +1,23 @@
 // 263. Ugly Number
 package sol
 
-// 判断一个数是否只有质因数 2、3、5
+// isUgly 判断一个数是否只有质因数 2、3 或 5。
 func isUgly(num int) bool {
-    if num <= 0 {
-        return false // 非正数不是丑数
-    }
-    for num > 1 {
-        // 既不能被 2、3、5 整除，则不是丑数
-        if num%2 != 0 && num%3 != 0 && num%5 != 0 {
-            return false
-        }
-        // 去除一个最小质因数（2、3 或 5）
-        if num%2 == 0 {
-            num /= 2
-        } else if num%3 == 0 {
-            num /= 3
-        } else {
-            num /= 5
-        }
-    }
-    return num == 1
+	for num > 1 {
+		// 如果 num 不能被 2、3 或 5 整除，则不是丑数
+		if num%2 != 0 && num%3 != 0 && num%5 != 0 {
+			return false
+		}
+		// 否则，去除一个最小的质因数（2、3 或 5）
+		d := 2
+		if num%2 != 0 {
+			if num%3 == 0 {
+				d = 3
+			} else {
+				d = 5
+			}
+		}
+		num /= d
+	}
+	return num == 1
 }

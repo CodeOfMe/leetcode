@@ -1,0 +1,14 @@
+移植完成记录（工人批次：415 416 417 419）
+
+415: c pass, cpp pass, go pass, java pass, rust pass
+416: c pass, cpp pass, go pass, java pass, rust pass
+417: c pass, cpp pass, go pass, java pass, rust pass
+419: c pass, cpp pass, go pass, java pass, rust pass
+
+合计：4 题 x 5 语言 = 20 文件，全部编译通过，无 skip。
+
+备注：
+- 417 的 Python 原解在第二个边界循环里把列变量误写成 i（`explore(i, n-1, atl)`），
+  移植时按其注释意图（遍历所有边界）修正为 j，算法思路保持一致。
+- 415 Python 用大整数把字符串当数值相加；C/Rust/Go/Java 受整型范围限制，
+  改用等价的逐位相加+进位实现，结果一致。

@@ -20,7 +20,7 @@ impl Solution {
         // empty：未被原始数组占用的数，降序存放，末尾为最小可用空位
         let mut empty: Vec<i32> = (0..MAXV).filter(|&i| !st.contains(&i)).collect();
         empty.reverse();
-        let mut move = 0;
+        let mut mv = 0;
         while let Some(Reverse(num)) = heap.pop() {
             if !used.contains(&num) {
                 used.insert(num);
@@ -29,10 +29,10 @@ impl Solution {
                     empty.pop();
                 }
                 let slot = empty.pop().unwrap();
-                move += slot - num;
+                mv += slot - num;
                 heap.push(Reverse(slot));
             }
         }
-        move
+        mv
     }
 }

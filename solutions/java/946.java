@@ -11,11 +11,15 @@ class Solution {
             arr.push(num);
             while (!arr.isEmpty() && arr.peek() == popped[i]) { i++; arr.pop(); }
         }
-        // 检查 arr 剩余元素是否逆序匹配 popped[i:]
+        // 检查 arr 剩余元素是否逆序匹配 popped[i:]：
+        // Deque 里队首是栈顶（对应 Python arr 的末尾），故第 j 个（从栈顶数）
+        // 应等于 popped[i + j]，与 Python arr == popped[i:][::-1] 等价。
         int top = arr.size();
         if (popped.length - i != top) return false;
-        for (int k = 0; k < top; k++) {
-            if (arr.peekFirst() != popped[i + (top - 1 - k)]) return false;
+        int j = 0;
+        for (int v : arr) {
+            if (v != popped[i + j]) return false;
+            j++;
         }
         return true;
     }

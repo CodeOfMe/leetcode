@@ -1,0 +1,7 @@
+679 c=pass cpp=pass go=pass java=pass rust=pass
+705 c=skip cpp=skip go=skip java=skip rust=skip
+768 c=pass cpp=pass go=pass java=pass rust=pass
+
+# 705 跳过原因：solutions/python3/705.py 内容损坏，里面是一段 Cloudflare 502 Bad Gateway 的 HTML 错误页（3409 字节），不是 Python 题解，没有算法可忠实移植，故 5 语言全部 skip。
+# 编译验证：cd solutions && for l in c cpp go java rust; do ./check.sh $l; done
+# 结果：[c] pass=962 fail=0；[cpp] pass=960 fail=0；[go] pass=963 fail=1（仅 go/466.go，非本批）；[java] pass=964 fail=0；[rust] pass=964 fail=0。本批 679/768 全部通过。

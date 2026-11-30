@@ -2,7 +2,6 @@
 package sol
 
 import (
-    "fmt"
     "math"
     "strconv"
 )
@@ -87,6 +86,5 @@ func superpalindromesInRange(left string, right string) int {
             }
         }
     }
-    _ = fmt.Sprint()
     return ans
 }

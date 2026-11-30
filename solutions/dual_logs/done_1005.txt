@@ -1,0 +1,10 @@
+1005 c pass
+1005 cpp pass
+1005 go pass
+1005 java pass
+1005 rust pass
+1006 c pass
+1006 cpp pass
+1006 go pass
+1006 java pass
+1006 rust pass

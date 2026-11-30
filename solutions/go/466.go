@@ -4,7 +4,7 @@ package sol
 // start 记录 s2_idx 在某个 s1_round 出现时对应的 s2_round。
 // 当同一个 s2_idx 再次出现，说明找到了循环节，据此跳过完整周期。
 func getMaxRepetitions(s1 string, n1 int, s2 string, n2 int) int {
-    L1, L2 := len(s1), len(s2)
+    L2 := len(s2)
     // s2_idx 取值范围 [0, L2)，用数组模拟 Python 的 dict；-1 表示未记录
     startS1 := make([]int, L2)
     startS2 := make([]int, L2)

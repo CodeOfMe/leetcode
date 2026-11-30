@@ -1,84 +1,152 @@
-// 352. Data Stream as Disjoint Intervals (忠实移植 python3/352.py)
-// 维护排序的 starts/ends 数组（首尾放 INT_MIN/INT_MAX 哨兵，对应 Python 的 ±inf），
-// 外加 used 哈希集合去重。addNum 用二分定位插入位置并按相邻关系合并区间。
+// 352. Data Stream as Disjoint Intervals
 #include "common.h"
 
+// 忠实还原 Python 版：维护 starts/ends 两个有序数组（首尾各放一个哨兵，
+// 模拟 -inf/+inf），以及 used 集合去重。addNum 用二分定位插入位置并按相邻关系合并。
+
+// 哨兵取值远离 val 范围 [0, 1e7]，且 +1 不会溢出 int。
+#define LO_SENT (-1000000000)
+#define HI_SENT (1000000000)
+
 typedef struct {
-    int* starts; int nStarts; int capStarts;
-    int* ends;   int nEnds;   int capEnds;
-    int ukey[8192]; int uval[8192]; // used 集合：开放寻址，uval==0 空槽
-} SummaryRanges;
+    int *keys;
+    unsigned char *occ;
+    int mask;
+} HSet;
 
-static unsigned int sr_hash(int k) { return (unsigned int)k % 8192u; }
-
-// 在 used 集合中定位槽位
-static int used_slot(SummaryRanges* o, int k) {
-    unsigned int p = sr_hash(k);
-    while (o->uval[p] != 0 && o->ukey[p] != k) p = (p + 1) % 8192u;
-    return (int)p;
+static HSet hset_new(int cap) {
+    int c = 16;
+    while (c < cap) c <<= 1;
+    HSet h;
+    h.mask = c - 1;
+    h.keys = (int *)calloc((size_t)c, sizeof(int));
+    h.occ = (unsigned char *)calloc((size_t)c, 1);
+    return h;
 }
 
-// 等价于 bisect_left(starts, val)：返回第一个 >= val 的下标
-static int lower_bound(const int* a, int n, int val) {
-    int lo = 0, hi = n;
-    while (lo < hi) { int m = (lo + hi) / 2; if (a[m] < val) lo = m + 1; else hi = m; }
+static void hset_free(HSet *h) {
+    free(h->keys); free(h->occ);
+}
+
+static unsigned long long hmix(int x) {
+    unsigned long long z = (unsigned long long)(unsigned int)x;
+    z ^= z >> 33; z *= 0xff51afd7ed558ccdULL;
+    z ^= z >> 33; z *= 0xc4ceb9fe1a85ec53ULL;
+    z ^= z >> 33; return z;
+}
+
+static int hset_has(HSet *h, int k) {
+    int p = (int)(hmix(k) & (unsigned long long)h->mask);
+    while (h->occ[p]) {
+        if (h->keys[p] == k) return 1;
+        p = (p + 1) & h->mask;
+    }
+    return 0;
+}
+
+static void hset_put(HSet *h, int k) {
+    int p = (int)(hmix(k) & (unsigned long long)h->mask);
+    while (h->occ[p]) {
+        if (h->keys[p] == k) return;
+        p = (p + 1) & h->mask;
+    }
+    h->occ[p] = 1; h->keys[p] = k;
+}
+
+// 哈希集合扩容（线性探测不能装太满）
+static void hset_grow(HSet *h) {
+    int oldcap = h->mask + 1;
+    HSet nh = hset_new(oldcap * 4);
+    for (int i = 0; i < oldcap; i++) {
+        if (h->occ[i]) hset_put(&nh, h->keys[i]);
+    }
+    hset_free(h);
+    *h = nh;
+}
+
+typedef struct {
+    int *starts;
+    int *ends;
+    int len;       // 含首尾哨兵
+    int cap;
+    HSet used;
+} SummaryRanges;
+
+// bisect_left：在 [0,len) 找第一个 >= val 的下标
+static int bisect_left(const int *a, int len, int val) {
+    int lo = 0, hi = len;
+    while (lo < hi) {
+        int m = lo + (hi - lo) / 2;
+        if (a[m] < val) lo = m + 1; else hi = m;
+    }
     return lo;
 }
 
-SummaryRanges* summaryRangesCreate() {
-    SummaryRanges* o = (SummaryRanges*)malloc(sizeof(SummaryRanges));
-    o->capStarts = o->capEnds = 16;
-    o->starts = (int*)malloc(sizeof(int) * o->capStarts);
-    o->ends   = (int*)malloc(sizeof(int) * o->capEnds);
-    // 哨兵：对应 Python 的 [-inf, inf]
-    o->starts[0] = INT_MIN; o->ends[0] = INT_MIN;
-    o->starts[1] = INT_MAX; o->ends[1] = INT_MAX;
-    o->nStarts = o->nEnds = 2;
-    for (int i = 0; i < 8192; i++) o->uval[i] = 0;
-    return o;
+SummaryRanges* summaryRangesCreate(void) {
+    SummaryRanges* obj = (SummaryRanges*)malloc(sizeof(SummaryRanges));
+    obj->cap = 16;
+    obj->starts = (int*)malloc(sizeof(int) * (size_t)obj->cap);
+    obj->ends = (int*)malloc(sizeof(int) * (size_t)obj->cap);
+    obj->starts[0] = LO_SENT; obj->ends[0] = LO_SENT;
+    obj->starts[1] = HI_SENT; obj->ends[1] = HI_SENT;
+    obj->len = 2;
+    obj->used = hset_new(16);
+    return obj;
 }
 
-void summaryRangesAddNum(SummaryRanges* o, int val) {
-    int s = used_slot(o, val);
-    if (o->uval[s] != 0) return;   // val 已存在
-    o->ukey[s] = val; o->uval[s] = 1;
+void summaryRangesAddNum(SummaryRanges* obj, int val) {
+    if (hset_has(&obj->used, val)) return; // val not in used
+    hset_put(&obj->used, val);
+    if (obj->used.mask + 1 <= (obj->len) * 2) hset_grow(&obj->used);
 
-    int i = lower_bound(o->starts, o->nStarts, val) - 1;
-    if (o->ends[i] + 1 == val && val + 1 == o->starts[i + 1]) {
-        // val 正好填补两个区间之间的间隙，合并
-        memmove(&o->starts[i + 1], &o->starts[i + 2], sizeof(int) * (o->nStarts - i - 2));
-        o->nStarts--;
-        memmove(&o->ends[i], &o->ends[i + 1], sizeof(int) * (o->nEnds - i - 1));
-        o->nEnds--;
-    } else if (o->ends[i] + 1 == val) {
-        o->ends[i] += 1;          // 紧邻当前区间结束点
-    } else if (o->starts[i + 1] == val + 1) {
-        o->starts[i + 1] -= 1;    // 紧邻下一个区间起始点
-    } else if (val > o->ends[i]) {
+    int i = bisect_left(obj->starts, obj->len, val) - 1;
+    if (obj->ends[i] + 1 == val && val + 1 == obj->starts[i + 1]) {
+        // val 正好填补两个区间之间的间隙，合并这两个区间
+        for (int j = i + 1; j + 1 < obj->len; j++) {
+            obj->starts[j] = obj->starts[j + 1];
+            obj->ends[j] = obj->ends[j + 1];
+        }
+        obj->ends[i] = obj->ends[i + 1];
+        obj->len--;
+    } else if (obj->ends[i] + 1 == val) {
+        obj->ends[i] += 1; // 紧邻当前区间结束点
+    } else if (obj->starts[i + 1] == val + 1) {
+        obj->starts[i + 1] -= 1; // 紧邻下一个区间起始点
+    } else if (val > obj->ends[i]) {
         // 独立新区间，插入到 i+1
-        if (o->nStarts == o->capStarts) { o->capStarts *= 2; o->starts = (int*)realloc(o->starts, sizeof(int) * o->capStarts); }
-        if (o->nEnds == o->capEnds)   { o->capEnds *= 2;   o->ends   = (int*)realloc(o->ends, sizeof(int) * o->capEnds); }
-        memmove(&o->starts[i + 2], &o->starts[i + 1], sizeof(int) * (o->nStarts - i - 1));
-        o->starts[i + 1] = val; o->nStarts++;
-        memmove(&o->ends[i + 2], &o->ends[i + 1], sizeof(int) * (o->nEnds - i - 1));
-        o->ends[i + 1] = val; o->nEnds++;
+        if (obj->len + 1 > obj->cap) {
+            obj->cap *= 2;
+            obj->starts = (int*)realloc(obj->starts, sizeof(int) * (size_t)obj->cap);
+            obj->ends = (int*)realloc(obj->ends, sizeof(int) * (size_t)obj->cap);
+        }
+        for (int j = obj->len; j > i + 1; j--) {
+            obj->starts[j] = obj->starts[j - 1];
+            obj->ends[j] = obj->ends[j - 1];
+        }
+        obj->starts[i + 1] = val;
+        obj->ends[i + 1] = val;
+        obj->len++;
     }
 }
 
-int** summaryRangesGetIntervals(SummaryRanges* o, int* returnSize, int** returnColumnSizes) {
-    int m = o->nStarts - 2;        // 去掉首尾哨兵
-    int** res = (int**)malloc(sizeof(int*) * (m > 0 ? m : 1));
-    *returnColumnSizes = (int*)malloc(sizeof(int) * (m > 0 ? m : 1));
-    for (int j = 0; j < m; j++) {
-        res[j] = (int*)malloc(sizeof(int) * 2);
-        res[j][0] = o->starts[j + 1];
-        res[j][1] = o->ends[j + 1];
-        (*returnColumnSizes)[j] = 2;
+int** summaryRangesGetIntervals(SummaryRanges* obj, int* returnSize, int** returnColumnSizes) {
+    int n = obj->len - 2; // 去掉首尾哨兵
+    int** res = (int**)malloc(sizeof(int*) * (size_t)(n > 0 ? n : 1));
+    int* cols = (int*)malloc(sizeof(int) * (size_t)(n > 0 ? n : 1));
+    for (int i = 0; i < n; i++) {
+        res[i] = (int*)malloc(sizeof(int) * 2);
+        res[i][0] = obj->starts[i + 1];
+        res[i][1] = obj->ends[i + 1];
+        cols[i] = 2;
     }
-    *returnSize = m;
+    *returnSize = n;
+    *returnColumnSizes = cols;
     return res;
 }
 
-void summaryRangesFree(SummaryRanges* o) {
-    free(o->starts); free(o->ends); free(o);
+void summaryRangesFree(SummaryRanges* obj) {
+    free(obj->starts);
+    free(obj->ends);
+    hset_free(&obj->used);
+    free(obj);
 }

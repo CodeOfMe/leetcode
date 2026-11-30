@@ -68,7 +68,7 @@ char*** partition(const char* s, int* returnSize, int** returnColumnSizes) {
         q = newq; qn = nn;
     }
 
-    char*** res = (char**)malloc(sizeof(char**) * (qn > 0 ? qn : 1));
+    char*** res = (char***)malloc(sizeof(char**) * (qn > 0 ? qn : 1));
     int* col = (int*)malloc(sizeof(int) * (qn > 0 ? qn : 1));
     for (int a = 0; a < qn; a++) {
         res[a] = (char**)malloc(sizeof(char*) * q[a].cnt);

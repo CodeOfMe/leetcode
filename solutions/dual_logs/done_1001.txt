@@ -1,0 +1,10 @@
+移植完成：题号 1001-1006，每语言编译验证通过（pass=30 fail=0）
+
+1001: c pass, cpp pass, go pass, java pass, rust pass
+1002: c pass, cpp pass, go pass, java pass, rust pass
+1003: c pass, cpp pass, go pass, java pass, rust pass
+1004: c pass, cpp pass, go pass, java pass, rust pass
+1005: c pass, cpp pass, go pass, java pass, rust pass
+1006: c pass, cpp pass, go pass, java pass, rust pass
+
+统计：处理 6 题，30 个文件全部 pass，0 个 skip。
