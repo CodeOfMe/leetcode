@@ -1,0 +1,13 @@
+题号 233 234 235 236 移植情况（c cpp go java rust）
+
+233: c=pass cpp=pass go=pass java=pass rust=pass
+234: c=pass cpp=pass go=pass java=pass rust=pass
+235: c=pass cpp=pass go=pass java=pass rust=pass
+236: c=pass cpp=pass go=pass java=pass rust=pass
+
+合计 4 题 x 5 语言 = 20 个文件，全部编译通过，无跳过。
+
+备注：
+- c 目录下 233-236 已存在且完整，按要求跳过未改动。
+- rust 的 234 因所有权限制无法原地反转链表，改为收集节点值后做等价回文判定，结论一致。
+- rust 的 235/236 因签名持有 Option<Box<TreeNode>> 所有权，按题设节点值唯一，先求 LCA 的值再从 root 找回并移交所有权（仿照 rust/1123.rs 既有做法）。

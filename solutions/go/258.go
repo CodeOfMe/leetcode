@@ -1,15 +1,15 @@
 // 258. Add Digits
 package sol
 
-// 反复求各位数字之和，直到结果为一位数（等价于 Python 版的字符串循环求和）
+// addDigits 反复求各位数字之和，直到结果为一位数为止（忠实还原 Python 的逐位求和循环）。
 func addDigits(num int) int {
-    for num >= 10 {
-        s := 0
-        for num > 0 {
-            s += num % 10
-            num /= 10
-        }
-        num = s
-    }
-    return num
+	for num >= 10 {        // 位数超过一位时继续求和
+		sum := 0
+		for num > 0 {      // 累加每一位数字
+			sum += num % 10
+			num /= 10
+		}
+		num = sum          // 用各位之和替换原数，再次判断
+	}
+	return num             // 返回最终的一位数
 }

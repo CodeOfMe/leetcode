@@ -1,0 +1,12 @@
+负责题号：140 141 142 143
+每题 5 语言（c cpp go java rust）状态：
+
+140: c pass, cpp pass, go pass, java pass, rust pass
+141: c pass, cpp pass, go pass, java pass, rust pass
+142: c pass, cpp pass, go pass, java pass, rust pass
+143: c pass, cpp pass, go pass, java pass, rust pass
+
+说明：c/cpp/go/java 四个语言的 4 个文件原本已存在且编译通过，未改动。
+rust 的 140/141/142/143 为本批新增（原缺失），忠实移植 python3 对应算法后单文件编译通过。
+141/142 因 Rust 所有链表无法真正成环，用裸指针身份比较还原快慢指针；142 返回入环点值的副本。
+全部 pass，无 skip。
