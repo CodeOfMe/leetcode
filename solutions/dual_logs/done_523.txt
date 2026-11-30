@@ -1,0 +1,16 @@
+Porting done for: 523 524 525 622 629 630
+All five languages compile clean (per-file single-compile-unit check).
+
+523  Continuous Subarray Sum      c:pass cpp:pass go:pass java:pass rust:pass
+524  Longest Word via Deleting     c:pass cpp:pass go:pass java:pass rust:pass
+525  Contiguous Array              c:pass cpp:pass go:pass java:pass rust:pass
+622  Design Circular Queue         c:pass cpp:pass go:pass java:pass rust:pass
+629  K Inverse Pairs Array         c:pass cpp:pass go:pass java:pass rust:pass
+630  Course Schedule III           c:pass cpp:pass go:pass java:pass rust:pass
+
+Note: 622 is a design problem; implemented with array-backed circular queue
+(equivalent semantics to the Python sentinel circular doubly-linked list).
+630.c emits a harmless -Wunused-parameter warning for the LeetCode-mandated
+coursesColSize param; not an error.
+
+No skipped files.

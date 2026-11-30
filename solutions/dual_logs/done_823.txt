@@ -1,0 +1,11 @@
+Porting worker: problems 823 824 825 826 827 844
+All 5 languages per problem: pass (c, cpp, go, java, rust)
+
+823: c=pass cpp=pass go=pass java=pass rust=pass
+824: c=pass cpp=pass go=pass java=pass rust=pass
+825: c=pass cpp=pass go=pass java=pass rust=pass
+826: c=pass cpp=pass go=pass java=pass rust=pass
+827: c=pass cpp=pass go=pass java=pass rust=pass
+844: c=pass cpp=pass go=pass java=pass rust=pass
+
+Total: 30 files pass, 0 skip.

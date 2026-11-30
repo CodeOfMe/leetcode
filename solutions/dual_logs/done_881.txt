@@ -1,0 +1,12 @@
+Ported problems 881 882 883 884 885 886 from python3 to c/cpp/go/java/rust.
+Per-problem result (pass = compiles in that language via check.sh):
+
+881: c pass, cpp pass, go pass, java pass, rust pass
+882: c pass, cpp pass, go pass, java pass, rust pass
+883: c pass, cpp pass, go pass, java pass, rust pass
+884: c pass, cpp pass, go pass, java pass, rust pass
+885: c pass, cpp pass, go pass, java pass, rust pass
+886: c pass, cpp pass, go pass, java pass, rust pass
+
+Skipped: none.
+Total: 30 files pass, 0 skip.

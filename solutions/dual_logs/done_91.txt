@@ -1,0 +1,17 @@
+Porting done for problems: 91 92 93 95 96 97
+Languages: c cpp go java rust
+Result per problem (5 langs each): all pass
+
+91: c pass  cpp pass  go pass  java pass  rust pass
+92: c pass  cpp pass  go pass  java pass  rust pass
+93: c pass  cpp pass  go pass  java pass  rust pass
+95: c pass  cpp pass  go pass  java pass  rust pass
+96: c pass  cpp pass  go pass  java pass  rust pass
+97: c pass  cpp pass  go pass  java pass  rust pass
+
+Notes:
+- c/cpp for these 6 numbers already existed and were complete; left unchanged (verified compiling).
+- Newly written: go, java, rust for all 6 numbers.
+- rust/92: LeetCode signature uses Option<Box<ListNode>>; collect values, reverse range, rebuild (equivalent result).
+- rust/95: trees can't be shared across Option<Box<>>, so subtrees are deep-cloned into each combination.
+No skips.

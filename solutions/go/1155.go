@@ -1,0 +1,21 @@
+// 1155. Number of Dice Rolls With Target Sum
+package sol
+
+// dp[i][j] 表示用 i 个骰子凑出和 j 的方案数
+func numRollsToTarget(d int, f int, target int) int {
+    const mod = 1000000007
+    dp := make([][]int, d+1)
+    for i := range dp {
+        dp[i] = make([]int, target+1)
+    }
+    dp[0][0] = 1 // 0 个骰子得到和 0 的唯一方案
+    for numDice := 1; numDice <= d; numDice++ {
+        for face := 1; face <= f; face++ {
+            for sumVal := 0; sumVal+face <= target; sumVal++ {
+                dp[numDice][sumVal+face] += dp[numDice-1][sumVal]
+                dp[numDice][sumVal+face] %= mod
+            }
+        }
+    }
+    return dp[d][target]
+}

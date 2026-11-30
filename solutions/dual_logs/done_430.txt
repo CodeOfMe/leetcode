@@ -1,0 +1,35 @@
+移植完成记录 (工人批次: 430 432 433 434 435 436)
+
+说明: 对每个题号读取 solutions/python3/<n>.py，忠实移植为 C/C++/Go/Java/Rust 五版本，
+并按 PORTING_GUIDE.md 的签名规范落地。所有文件均通过单文件编译验证
+(check.sh 同款命令: gcc/g++ -fsyntax-only, javac, go vet, rustc shim+lib)。
+
+每题 5 语言结果:
+
+430 (Flatten a Multilevel Doubly Linked List):
+  c pass | cpp pass | go pass | java pass | rust pass
+
+432 (All O`one Data Structure):
+  c pass | cpp pass | go pass | java pass | rust pass
+
+433 (Minimum Genetic Mutation):
+  c pass | cpp pass | go pass | java pass | rust pass
+
+434 (Number of Segments in a String):
+  c pass | cpp pass | go pass | java pass | rust pass
+
+435 (Non-overlapping Intervals):
+  c pass | cpp pass | go pass | java pass | rust pass
+
+436 (Find Right Interval):
+  c pass | cpp pass | go pass | java pass | rust pass
+
+统计: 处理 6 题, 30 文件 pass, 0 skip。
+
+补充说明 (实现取舍, 非跳过):
+- 430/432 涉及多维链表/自定义类节点: C/C++ 用普通指针结构体; Rust 用
+  Option<Rc<RefCell<Node>>> (430) 与 arena 下标模拟双向链表 (432),
+  算法与 Python 完全一致, 仅为满足所有权规则。
+- 435 的 Python 用 -float("inf") 作初始终点, 各语言改用最小整数 (LLONG_MIN /
+  i64::MIN / Long.MIN_VALUE / -1<<60), 语义等价。
+- 整除/负数取模: 本批题目未涉及除法取模, 无需特殊处理。

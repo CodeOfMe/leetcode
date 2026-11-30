@@ -1,0 +1,17 @@
+移植工人：负责题号 908 939 940 941 942 943
+全部完成，逐文件单编译验证通过（gcc/g++/javac/go vet/rustc shim）。
+
+908  c pass  cpp pass  go pass  java pass  rust pass
+939  c pass  cpp pass  go pass  java pass  rust pass
+940  c pass  cpp pass  go pass  java pass  rust pass
+941  c pass  cpp pass  go pass  java pass  rust pass
+942  c pass  cpp pass  go pass  java pass  rust pass
+943  c pass  cpp pass  go pass  java pass  rust pass
+
+合计：6 题 x 5 语言 = 30 文件，全部 pass，无 skip。
+
+说明：
+- 940 注意 Python 对负数取模非负，已手动加 MOD 校正对齐。
+- 939 用开放寻址哈希表（C）/嵌套 map（其它）还原 Python 的 seen=defaultdict(dict)。
+- 943 忠实还原 Python 的 merge/dfs 思路（去重后索引集合 DFS + 上界剪枝），
+  用位掩码表示剩余集合，记录每个串达到最大重叠的后继集合 succMask。

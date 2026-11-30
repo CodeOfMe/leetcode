@@ -1,0 +1,35 @@
+38 c pass
+38 cpp pass
+38 go pass
+38 java pass
+38 rust pass
+
+39 c pass
+39 cpp pass
+39 go pass
+39 java pass
+39 rust pass
+
+40 c pass
+40 cpp pass
+40 go pass
+40 java pass
+40 rust pass
+
+41 c pass
+41 cpp pass
+41 go pass
+41 java pass
+41 rust pass
+
+51 c pass
+51 cpp pass
+51 go pass
+51 java pass
+51 rust pass
+
+52 c pass
+52 cpp pass
+52 go pass
+52 java pass
+52 rust pass

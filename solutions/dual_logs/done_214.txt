@@ -1,0 +1,11 @@
+Porting worker report: 214 215 216 217 218 219
+
+214 shortestPalindrome: c pass, cpp pass, go pass, java pass, rust pass
+215 findKthLargest:     c pass, cpp pass, go pass, java pass, rust pass
+216 combinationSum3:    c pass, cpp pass, go pass, java pass, rust pass
+217 containsDuplicate:  c pass, cpp pass, go pass, java pass, rust pass
+218 getSkyline:         c pass, cpp pass, go pass, java pass, rust pass
+219 containsNearbyDuplicate: c pass, cpp pass, go pass, java pass, rust pass
+
+Total: 6 problems, 30 files, all 5 languages compile (gcc/g++ -fsyntax-only, javac, go vet, rustc shim+lib).
+No skipped files.
