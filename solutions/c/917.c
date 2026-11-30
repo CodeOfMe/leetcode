@@ -1,5 +1,6 @@
 // 917. Reverse Only Letters
 #include "common.h"
+#include <ctype.h>
 
 char* reverseOnlyLetters(char* S) {
     // 双指针：跳过非字母，只在字母之间交换，等价于把字母倒序回填

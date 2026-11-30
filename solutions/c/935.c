@@ -12,6 +12,6 @@ int knightDialer(int n) {
                    nx0=(x4+x6)%MOD;
         x1=nx1;x2=nx2;x3=nx3;x4=nx4;x5=nx5;x6=nx6;x7=nx7;x8=nx8;x9=nx9;x0=nx0;
     }
-    long long s = ((((((((x1+x2)%MOD+x3)%MOD+x4)%MOD+x5)%MOD+x6)%MOD+x7)%MOD+x8)%MOD+x9)%MOD+x0)%MOD;
-    return (int)s;
+    long long s = x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8 + x9 + x0;
+    return (int)(s % MOD);
 }

@@ -1,5 +1,6 @@
 // 917. Reverse Only Letters
 #include "common.h"
+#include <cctype>
 
 class Solution {
 public:
