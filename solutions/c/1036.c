@@ -1,8 +1,7 @@
 // 1036. Escape a Large Maze
 #include "common.h"
 
-// 与 Python 一致：把坐标 (i, j) 打包成一个 64 位整数当哈希键，i * 1000000 + j
-// （坐标不超过 10^6，所以不会撞键）。
+// 把坐标 (i, j) 打包成一个 64 位整数当哈希键，i * 1000000 + j（坐标不超过 10^6，不会撞键）。
 static unsigned long long key2(int i, int j) {
     return (unsigned long long)i * 1000000ULL + (unsigned long long)j;
 }
@@ -55,59 +54,49 @@ static void us_add(U64Set* h, unsigned long long k) {
     h->count++;
 }
 
-// check：从 (si,sj) 出发的分层 BFS，最多扩展 nblk 层（nblk = 去重后的 blocked 数量）。
-// 只要某一层里碰到 end 就返回 true；层数耗尽或队列空了没碰到就返回 false。
-// 直觉：blocked 至多围出这么大盘，能跑满 nblk 层就说明没被困住。
-//
-// 注意（忠实移植 Python 原题解的结果）：Python 的 check 用 while...else 写法，
-// 层数跑满 while 被 break 时函数返回 None（假值），并没有按 LeetCode 官方解法那样
-// 再 return True。所以「没被围住」的那一类用例（例如官方示例 3）会判成 false。
-// 这里逐句照搬，行为与 python3/1036.py 完全一致；若要拿到 LeetCode 的 AC 语义，
-// 需要把下面 break 之后的路径改成返回 true。
+// check：从 (si,sj) 出发的 BFS。blocked 至多 nblk 个格子，最多能围住 limit = nblk*(nblk-1)/2 个格子。
+// 碰到 end 返回 true；访问格子数超过 limit 说明起点没被围死，返回 true；BFS 在 limit 内耗尽则被围住，返回 false。
 static bool check(const U64Set* blocked, int nblk, int si, int sj, int ti, int tj) {
+    if (si == ti && sj == tj) return true;
+
+    int limit = nblk * (nblk - 1) / 2; // 最多能被围住的格子数
+
     int cap = 1024;
     unsigned long long* q =
         (unsigned long long*)malloc(sizeof(unsigned long long) * (size_t)cap);
     int head = 0, tail = 0;
     q[tail++] = key2(si, sj);
 
-    // 跑满 nblk 层最多铺开约 2*nblk^2 个格子，按此预留哈希表容量
+    // 访问上限约 limit，按此预留哈希表容量
     U64Set vis;
-    us_init(&vis, (2 * nblk * nblk + 4 * nblk + 16) * 2);
+    us_init(&vis, (limit + 4 * nblk + 16) * 2);
+    us_add(&vis, key2(si, sj));
 
-    int level = 0;
-    bool hit = false;
+    bool res = false;
     while (head < tail) {
-        int layerEnd = tail; // 本层只处理到这里
-        for (; head < layerEnd; head++) {
-            unsigned long long cur = q[head];
-            int i = (int)(cur / 1000000ULL);
-            int j = (int)(cur % 1000000ULL);
-            if (i == ti && j == tj) {
-                hit = true;
-                goto done;
+        unsigned long long cur = q[head++];
+        int i = (int)(cur / 1000000ULL);
+        int j = (int)(cur % 1000000ULL);
+        for (int d = 0; d < 4; d++) {
+            int x = i + (d == 0 ? 1 : (d == 1 ? -1 : 0));
+            int y = j + (d == 2 ? 1 : (d == 3 ? -1 : 0));
+            if (x < 0 || x >= 1000000 || y < 0 || y >= 1000000) continue;
+            unsigned long long k = key2(x, y);
+            if (us_has(&vis, k) || us_has(blocked, k)) continue;
+            if (x == ti && y == tj) { res = true; goto done; }
+            us_add(&vis, k);
+            if (vis.count > limit) { res = true; goto done; } // 没被围死
+            if (tail == cap) {
+                cap *= 2;
+                q = (unsigned long long*)realloc(q, sizeof(unsigned long long) * (size_t)cap);
             }
-            for (int d = 0; d < 4; d++) {
-                int x = i + (d == 0 ? 1 : (d == 1 ? -1 : 0));
-                int y = j + (d == 2 ? 1 : (d == 3 ? -1 : 0));
-                if (x < 0 || x >= 1000000 || y < 0 || y >= 1000000) continue;
-                unsigned long long k = key2(x, y);
-                if (us_has(&vis, k) || us_has(blocked, k)) continue;
-                us_add(&vis, k);
-                if (tail == cap) {
-                    cap *= 2;
-                    q = (unsigned long long*)realloc(q, sizeof(unsigned long long) * (size_t)cap);
-                }
-                q[tail++] = k;
-            }
+            q[tail++] = k;
         }
-        level += 1;
-        if (level == nblk) break; // 层数到达 blocked 数量，提前终止
     }
 done:
     free(q);
     us_free(&vis);
-    return hit;
+    return res;
 }
 
 bool isEscapePossible(int** blocked, int blockedSize, int* blockedColSize,
@@ -122,7 +111,7 @@ bool isEscapePossible(int** blocked, int blockedSize, int* blockedColSize,
     for (int i = 0; i < blockedSize; i++) {
         us_add(&bset, key2(blocked[i][0], blocked[i][1]));
     }
-    int nblk = bset.count; // 对应 Python 的 len(blocked)（已去重）
+    int nblk = bset.count; // 去重后的 blocked 数量
 
     bool res = check(&bset, nblk, source[0], source[1], target[0], target[1])
             && check(&bset, nblk, target[0], target[1], source[0], source[1]);
